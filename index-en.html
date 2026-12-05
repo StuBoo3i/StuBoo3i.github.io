@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Technical projects in LLM post-training, data agents, and inference systems, with an emphasis on reproducible experiments and verifiable evaluations.">
-  <meta name="theme-color" content="#f7f7ef">
+  <meta name="description" content="Technical case studies in heterogeneous data analysis, long-context evidence evaluation, and inference. Each covers the problem, design, and evaluation.">
+  <meta name="theme-color" content="#f6f7fa">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="LLM Research & Engineering">
-  <meta property="og:description" content="Technical projects in LLM post-training, data agents, and inference systems, with an emphasis on reproducible experiments and verifiable evaluations.">
+  <meta property="og:title" content="Models &amp; Systems">
+  <meta property="og:description" content="Technical case studies in heterogeneous data analysis, long-context evidence evaluation, and inference. Each covers the problem, design, and evaluation.">
   <meta property="og:url" content="https://stuboo3i.github.io/index-en.html">
-  <title>LLM Research & Engineering</title>
+  <title>Models &amp; Systems</title>
   <link rel="canonical" href="https://stuboo3i.github.io/index-en.html">
   <link rel="alternate" hreflang="zh-CN" href="https://stuboo3i.github.io/">
   <link rel="alternate" hreflang="en" href="https://stuboo3i.github.io/index-en.html">
@@ -17,92 +17,120 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
-  <a class="skip" href="#main">Skip to main content</a>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <div class="frame header-inner">
-      <a class="brand" href="#top"><span aria-hidden="true">T<span>.</span></span> Technical Work</a>
+    <div class="wrap nav-wrap">
+      <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>Models &amp; Systems</a>
       <nav aria-label="Main navigation">
         <a href="#projects">Projects</a>
-        <a href="#research">Research</a>
-        <a href="#skills">Technical skills</a>
+        <a href="#research">Research topics</a>
+        <a href="#skills">Stack</a>
       </nav>
-      <a class="language" href="index.html" hreflang="zh-CN" aria-label="切换到中文">中文</a>
+      <a class="language" href="index.html" hreflang="zh-CN" lang="zh-CN">中文</a>
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <div class="frame">
-      <section class="hero" id="about" aria-labelledby="topics-title">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="hero-title" id="about">
         <div class="hero-copy">
-          <h1 id="topics-title">LLM Research<br>&amp; Engineering</h1>
-          <p class="lede">Technical projects in LLM post-training, data agents, and inference systems, with an emphasis on reproducible experiments and verifiable evaluations.</p>
-          <div class="actions">
-            <a class="button button-primary" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
-          </div>
+          <h1 id="hero-title">LLM research<br>and systems</h1>
+          <p>Technical case studies in heterogeneous data analysis, long-context evidence evaluation, and inference. Each covers the problem, design, and evaluation.</p>
         </div>
-        <figure class="workflow">
-          <figcaption><span class="signal" aria-hidden="true"></span>Data agent workflow</figcaption>
-          <div class="workflow-grid">
-            <ol><li><span class="step-node" aria-hidden="true"></span><div><strong>Heterogeneous inputs</strong><small>Documents / databases / tables</small></div></li><li><span class="step-node" aria-hidden="true"></span><div><strong>Structure and run</strong><small>SQL / Python</small></div></li><li><span class="step-node" aria-hidden="true"></span><div><strong>Verify the result</strong><small>Iterative validation</small></div></li></ol>
-          </div>
-        </figure>
+        <ul class="case-index" aria-label="Project index">
+          <li><a href="#data-agents"><span><strong>Data agent for heterogeneous sources</strong><small>Heterogeneous inputs · SQL / Python</small></span><span aria-hidden="true">↘</span></a></li>
+          <li><a href="#evidence"><span><strong>Evidence-grounded long-context reasoning</strong><small>Evidence supervision · GRPO</small></span><span aria-hidden="true">↘</span></a></li>
+          <li><a href="#inference"><span><strong>Speculative decoding and inference</strong><small>MTP · KV cache</small></span><span aria-hidden="true">↘</span></a></li>
+        </ul>
       </section>
       <section class="section" id="projects" aria-labelledby="projects-title">
-        <div class="section-head">
-          <h2 id="projects-title">Selected projects</h2>
-          <p>Heterogeneous data analysis, evidence evaluation for long documents, and efficient inference.</p>
-        </div>
-        <article class="project featured">
-          <div class="project-copy">
-            <p class="project-type">KDD Cup 2026 Data Agents · Technical case study</p>
-            <h3>Data agent for heterogeneous sources</h3>
-            <p>The pipeline converts documents, databases, and tables into structured input. The agent uses SQL or Python to analyze the data, then iteratively checks answers against execution results.</p>
-            <ul class="tags"><li>Agent Harness</li><li>SQL</li><li>Python</li></ul>
-            <details><summary>Technical details</summary><p>The workflow records input transformation, tool execution, and result checks. Follow-up experiments explore fine-tuning on these traces and verifiable rewards for multi-turn data analysis.</p></details>
-            <div class="project-links"><a class="text-link" href="https://dataagent.top/">Official task and evaluation <span aria-hidden="true">↗</span></a></div>
-          </div>
-          <div class="result"><strong>Iterative validation</strong><small>Structured input → Tool execution → Result checks</small></div>
-        </article>
-        <div class="project-grid">
-          <article class="project">
-            <span class="status">Experiment plan</span>
-            <h3>Evidence-grounded post-training</h3>
-            <p>This project studies whether evidence supervision and verifiable evidence rewards improve accuracy and traceability in long-document question answering.</p>
-            <ul class="tags"><li>Qwen2.5</li><li>LoRA</li><li>GRPO</li><li>verl</li></ul>
-            <details><summary>Technical details</summary><p>The design splits train and test data by source document, compares answer-only and evidence-aware LoRA SFT, and evaluates GRPO with outcome-only versus joint answer-and-evidence rewards under a matched budget. Evaluation covers answer accuracy, evidence F₂, and evidence removal.</p></details>
-            <div class="project-links"><a class="text-link" href="https://github.com/WuWei-AI-Lab/LongRLVR">LongRLVR reference implementation <span aria-hidden="true">↗</span></a></div>
+        <h2 id="projects-title">Technical case studies</h2>
+        <div class="case-list">
+          <article class="case" id="data-agents" aria-labelledby="data-agents-title">
+            <header class="case-head">
+              <div class="case-context"><span class="case-status built">Engineering case study</span><span>KDD Cup 2026 Data Agents</span></div>
+              <h3 id="data-agents-title">Data agent for heterogeneous sources</h3>
+            </header>
+            <div class="case-content">
+              <dl class="case-details">
+                <div><dt>Problem</dt><dd>Turn information scattered across tables, databases, and documents into structured inputs. Tool execution and result checks make the analysis traceable.</dd></div>
+                <div><dt>Implementation</dt><dd>Normalize inputs to a shared table format while retaining field provenance. Use SQL for filtering, joins, and aggregation and Python for parsing or custom statistics. Record tool outputs and inspect the relevant stage when a result is empty, keys do not match, or an output has the wrong shape.</dd></div>
+                <div><dt>Evaluation plan</dt><dd>Inspect final answers and intermediate results on public development examples. Use execution logs to trace an error to parsing, join semantics, tool execution, or answer formatting. Check row counts before and after joins, deduplication keys, and denominator definitions.</dd></div>
+              </dl>
+              <div class="example">
+                <figure class="trace">
+                  <figcaption>Data agent · example trace</figcaption>
+                  <div class="trace-body">
+                    <div class="trace-sources">
+                      <span>Orders table</span><span>Refund records</span>
+                    </div>
+                    <span class="connector fork" aria-hidden="true"></span>
+                    <div class="trace-step">Join on order ID</div>
+                    <span class="connector" aria-hidden="true"></span>
+                    <div class="trace-step">Aggregate in SQL</div>
+                    <span class="connector" aria-hidden="true"></span>
+                    <div class="trace-step trace-check">Check duplicates and metric definition</div>
+                  </div>
+                  <p class="trace-note">Example task: calculate the order refund rate for a date range</p>
+                </figure>
+                <ul class="tags"><li>SQL</li><li>Python</li><li>Agent harness</li></ul>
+              </div>
+            </div>
+            <div class="references"><a class="reference" href="https://dataagent.top/">Official challenge <span aria-hidden="true">↗</span></a><a class="reference" href="https://dataspace-bench.github.io/">DataAgent-Bench <span aria-hidden="true">↗</span></a></div>
           </article>
-          <article class="project">
-            <span class="status">Experiment plan</span>
-            <h3>Speculative decoding & inference</h3>
-            <p>For the AAAI 2027 EMC² speculative decoding challenge, the planned work covers draft distillation and a separate MiniServe systems benchmark.</p>
-            <ul class="tags"><li>vLLM</li><li>MTP</li><li>KV Cache</li><li>CUDA / Triton</li></ul>
-            <details><summary>Technical details</summary><p>The competition plan compares target-only and native MTP decoding for generation consistency and acceptance length. MiniServe will compare full recomputation and incremental KV caching on first-token latency, time per output token, throughput, and memory.</p></details>
-            <div class="project-links"><a class="text-link" href="https://emc2-competition.github.io/emc2-championship/">Official EMC² challenge <span aria-hidden="true">↗</span></a></div>
+          <article class="case" id="evidence" aria-labelledby="evidence-title">
+            <header class="case-head">
+              <div class="case-context"><span class="case-status">Experiment design</span><span>LLM post-training</span></div>
+              <h3 id="evidence-title">Evidence-grounded long-context reasoning</h3>
+            </header>
+            <div class="case-content">
+              <dl class="case-details">
+                <div><dt>Problem</dt><dd>In long-document QA, the answer and the cited evidence can fail independently. These experiments test whether evidence supervision and verifiable rewards improve both.</dd></div>
+                <div><dt>Implementation</dt><dd>On a Qwen2.5 base, compare answer-only and answer-plus-evidence LoRA fine-tuning. Start both GRPO runs from the same evidence-supervised checkpoint. One awards answer correctness and the other also scores evidence, with a matched sampling and update budget.</dd></div>
+                <div><dt>Evaluation plan</dt><dd>Split by source document and report answer accuracy and evidence F₂ on a held-out set. Test evidence selection with distractors that share an entity but differ in date or value. Compare removal of crucial evidence with removal of random passages of the same length.</dd></div>
+              </dl>
+              <div class="case-panel">
+                <h4>Controlled experiments</h4>
+                <ol><li>Split data by source document</li><li>Compare two fine-tuning objectives</li><li>Compare GRPO rewards at matched budgets</li><li>Evaluate on held-out data and remove evidence</li></ol>
+                <ul class="tags"><li>Qwen2.5</li><li>LoRA</li><li>GRPO</li><li>verl</li></ul>
+              </div>
+            </div>
+            <div class="references"><a class="reference" href="https://github.com/WuWei-AI-Lab/LongRLVR">LongRLVR reference implementation <span aria-hidden="true">↗</span></a></div>
+          </article>
+          <article class="case" id="inference" aria-labelledby="inference-title">
+            <header class="case-head">
+              <div class="case-context"><span class="case-status">Experiment design</span><span>AAAI 2027 EMC² / MiniServe</span></div>
+              <h3 id="inference-title">Speculative decoding and inference</h3>
+            </header>
+            <div class="case-content">
+              <dl class="case-details">
+                <div><dt>Problem</dt><dd>Test when accepting longer draft sequences improves end-to-end latency, and use a separate cache benchmark to isolate decoding costs.</dd></div>
+                <div><dt>Implementation</dt><dd>On the competition setup, compare target-only decoding and native MTP, checking token-by-token agreement under greedy decoding and where drafts first get rejected. MiniServe separately compares full recomputation and incremental KV caching on a fixed workload with a smaller model.</dd></div>
+                <div><dt>Evaluation plan</dt><dd>Keep hardware, precision, sequence lengths, and batch size fixed. For the competition, record acceptance length, time per output token, and memory. For MiniServe, also record time to first token and throughput, then profile bottlenecks.</dd></div>
+              </dl>
+              <div class="case-panel">
+                <h4>Separate benchmarks</h4>
+                <ol><li>Competition · Target-only / MTP</li><li>Metrics · Acceptance length / TPOT</li><li>MiniServe · Recompute / KV cache</li><li>Metrics · TTFT / Throughput / Memory</li></ol>
+                <ul class="tags"><li>vLLM</li><li>MTP</li><li>KV cache</li><li>CUDA / Triton</li></ul>
+              </div>
+            </div>
+            <div class="references"><a class="reference" href="https://emc2-competition.github.io/emc2-championship/">Official EMC² challenge <span aria-hidden="true">↗</span></a><a class="reference" href="https://arxiv.org/abs/2211.17192">Speculative decoding paper <span aria-hidden="true">↗</span></a></div>
           </article>
         </div>
       </section>
       <section class="section" id="research" aria-labelledby="research-title">
-        <div class="section-head"><h2 id="research-title">Research topics</h2></div>
-        <div class="research-list">
-          <article><h3>Graph embedding dimension</h3><div><p>The study uses high-dimensional geometry and numerical experiments to study how graph structure affects the dimension needed for an embedding.</p></div></article>
-          <article><h3>Image detection & visual evidence</h3><div><p>CNNs and GNNs model local relationships in patch-similarity graphs. Qwen3-VL is explored for visual question answering and evidence localization.</p></div></article>
-          <article id="knowledge"><h3>Risk propagation in complex networks</h3><div><p>Interactive simulations show how network structure shapes the spread of risk.</p></div></article>
-          <article id="competitions"><h3>Agent trajectory retrieval</h3><div><p>The experiment compares BM25 and dense retrieval on a fixed agent and reranks past trajectories by interaction state and available actions.</p><div class="project-links"><a class="text-link" href="https://wsdm2027-cup.github.io/agenticsearch/">WSDM Cup 2027 challenge <span aria-hidden="true">↗</span></a></div></div></article>
+        <h2 id="research-title">Research topics</h2>
+        <div class="topics">
+          <article class="topic"><h3>Agent trajectory retrieval</h3><p>Compare BM25 and dense retrieval, then rerank candidate trajectories by the current interaction state and available actions. Hold the agent fixed to evaluate how retrieval changes its subsequent choices.</p><a class="reference" href="https://wsdm2027-cup.github.io/agenticsearch/">WSDM Cup challenge <span aria-hidden="true">↗</span></a></article>
+          <article class="topic"><h3>Visual evidence and image detection</h3><p>Build patch-similarity graphs from images and combine CNN features with GNNs to model local relationships. Evaluate answer correctness and evidence localization separately for multimodal models.</p></article>
+          <article class="topic"><h3>Graph embedding dimension</h3><p>Use constructed graphs and numerical experiments to study how graph structure affects the required embedding dimension and the quality of the resulting embeddings.</p></article>
         </div>
       </section>
-      <section class="section" id="skills" aria-labelledby="skills-title">
-        <div class="skill-block">
-          <h2 id="skills-title">Technical skills</h2>
-          <dl>
-            <div><dt>Development & training</dt><dd>Python, C++, SQL, Linux, Git, Slurm, PyTorch, Transformers</dd></div>
-            <div><dt>Inference & evaluation</dt><dd>vLLM, CUDA, Triton, GPU Profiling, verifiable rewards</dd></div>
-          </dl>
-        </div>
+      <section class="section stack" id="skills" aria-labelledby="skills-title">
+        <h2 id="skills-title">Technical stack</h2>
+        <dl><div><dt>Data and execution</dt><dd>Python · SQL · C++</dd></div><div><dt>Training</dt><dd>PyTorch · Transformers · LoRA · verl</dd></div><div><dt>Inference and measurement</dt><dd>vLLM · CUDA · Triton · GPU profiling</dd></div></dl>
       </section>
     </div>
   </main>
-  <footer class="frame footer">
-    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
-  </footer>
+  <footer class="wrap site-footer"><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>
 </body>
 </html>
