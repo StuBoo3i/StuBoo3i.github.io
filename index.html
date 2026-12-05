@@ -45,11 +45,11 @@
                 <ul class="flex flex-wrap justify-end gap-x-4 gap-y-1 lg:gap-x-8">
                     <li><a href="index-en.html" class="hover:text-primary transition-colors">English</a></li>
                     <li><a href="#about" class="hover:text-primary transition-colors">关于我</a></li>
-                    <li><a href="#research" class="hover:text-primary transition-colors">研究方向</a></li>
+                    <li><a href="#research" class="hover:text-primary transition-colors">科研方向</a></li>
                     <li><a href="#projects" class="hover:text-primary transition-colors">项目经历</a></li>
                     <li><a href="#competitions" class="hover:text-primary transition-colors">比赛经历</a></li>
                     <li><a href="#knowledge" class="hover:text-primary transition-colors">知识平台</a></li>
-                    <li><a href="#github" class="hover:text-primary transition-colors">Github</a></li>
+                    <li><a href="#github" class="hover:text-primary transition-colors">GitHub</a></li>
                 </ul>
             </nav>
             <button class="md:hidden text-gray-600" id="menuBtn">
@@ -61,11 +61,11 @@
             <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
                 <a href="index-en.html" class="py-2 hover:text-primary transition-colors">English</a>
                 <a href="#about" class="py-2 hover:text-primary transition-colors">关于我</a>
-                <a href="#research" class="py-2 hover:text-primary transition-colors">研究方向</a>
+                <a href="#research" class="py-2 hover:text-primary transition-colors">科研方向</a>
                 <a href="#projects" class="py-2 hover:text-primary transition-colors">项目经历</a>
                 <a href="#competitions" class="py-2 hover:text-primary transition-colors">比赛经历</a>
                 <a href="#knowledge" class="py-2 hover:text-primary transition-colors">知识平台</a>
-                <a href="#github" class="py-2 hover:text-primary transition-colors">Github</a>
+                <a href="#github" class="py-2 hover:text-primary transition-colors">GitHub</a>
             </div>
         </div>
     </header>
@@ -81,123 +81,78 @@
     </section>
 
     <!-- 关于我 -->
-    <section id="about" class="py-16 bg-white section-fade">
+    <section id="about" class="py-10 md:py-12 bg-white section-fade">
         <div class="container mx-auto px-4 max-w-4xl">
-            <h2 class="text-2xl font-bold mb-8 pb-2 border-b border-gray-200">关于我</h2>
-            <div class="text-center py-6">
-                <p class="text-lg text-gray-700">欢迎交流网络与信息安全相关话题，期待与同行探讨技术问题，共同进步。</p>
-            </div>
+            <h2 class="text-2xl font-bold mb-5 pb-2 border-b border-gray-200">关于我</h2>
+            <dl class="space-y-3">
+                <div class="grid sm:grid-cols-[8rem_1fr] gap-1">
+                    <dt class="font-semibold text-dark">技术积累</dt>
+                    <dd class="text-gray-600">信息安全、程序分析、复杂网络、图学习</dd>
+                </div>
+                <div class="grid sm:grid-cols-[8rem_1fr] gap-1">
+                    <dt class="font-semibold text-dark">当前学习</dt>
+                    <dd class="text-gray-600">大语言模型、智能体、推理系统</dd>
+                </div>
+            </dl>
         </div>
     </section>
 
-    <!-- 研究方向 -->
-    <section id="research" class="py-16 bg-white section-fade">
+    <!-- 科研方向 -->
+    <section id="research" class="py-10 md:py-12 bg-white section-fade">
         <div class="container mx-auto px-4 max-w-4xl">
-            <h2 class="text-2xl font-bold mb-8 pb-2 border-b border-gray-200">研究方向</h2>
-            <div class="grid md:grid-cols-2 gap-6">
-                <div class="flex p-5 border border-gray-100 rounded-lg hover:border-primary transition-colors">
-                    <div class="text-primary mr-4 mt-1">
-                        <i class="fa fa-shield text-2xl"></i>
-                    </div>
+            <h2 class="text-2xl font-bold mb-5 pb-2 border-b border-gray-200">科研方向</h2>
+            <div class="grid md:grid-cols-2 gap-4">
+                <article class="flex gap-4 p-4 border border-gray-200 rounded-lg">
+                    <i class="fa fa-sitemap text-primary text-xl mt-1" aria-hidden="true"></i>
                     <div>
-                        <h3 class="text-lg font-semibold mb-2">AI 安全</h3>
-                        <p class="text-gray-600">聚焦 AI 模型鲁棒性与隐私保护，通过对抗防御、联邦学习等技术，为高风险场景的 AI 应用构建安全屏障。</p>
+                        <h3 class="text-lg font-semibold">图嵌入与图表示</h3>
+                        <p class="text-gray-600 mt-1">图嵌入维度估计，结合几何分析与数值实验。</p>
                     </div>
-                </div>
-
-                <div class="flex p-5 border border-gray-100 rounded-lg hover:border-primary transition-colors">
-                    <div class="text-primary mr-4 mt-1">
-                        <i class="fa fa-sitemap text-2xl"></i>
-                    </div>
+                </article>
+                <article class="flex gap-4 p-4 border border-gray-200 rounded-lg">
+                    <i class="fa fa-picture-o text-primary text-xl mt-1" aria-hidden="true"></i>
                     <div>
-                        <h3 class="text-lg font-semibold mb-2">图神经网络</h3>
-                        <p class="text-gray-600">研究 GNN 在复杂关系建模中的落地，重点探索其在网络攻击溯源、恶意威胁检测等安全场景的应用。</p>
+                        <h3 class="text-lg font-semibold">生成图像检测与视觉证据推理</h3>
+                        <p class="text-gray-600 mt-1">图像局部关系建模、生成图像检测与视觉证据定位。</p>
                     </div>
-                </div>
+                </article>
             </div>
         </div>
     </section>
 
     <!-- 项目经历 -->
-    <section id="projects" class="py-16 bg-gray-50 section-fade">
+    <section id="projects" class="py-10 md:py-12 bg-gray-50 section-fade">
         <div class="container mx-auto px-4 max-w-4xl">
-            <h2 class="text-2xl font-bold mb-8 pb-2 border-b border-gray-200">项目经历</h2>
-            <div class="space-y-8">
-                <!-- 项目1 -->
-                <div class="bg-white rounded-lg shadow-sm overflow-hidden">
-                    <div class="p-6">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-3">
-                            <h3 class="text-xl font-semibold text-dark">复杂网络风险传播可视化模拟系统</h3>
-                            <span class="text-gray-500">2023.12 - 2024.06</span>
-                        </div>
-                        <p class="text-primary text-sm mb-2">复杂网络 · 数据可视化</p>
-                        <p class="text-gray-600 mb-4">毕业设计项目，设计实现复杂网络多种风险传播模型的实时分析和动态过程模拟可视化系统。</p>
-                        <div class="mb-4">
-                            <h4 class="font-medium text-gray-800 mb-2">主要工作：</h4>
-                            <ul class="list-disc pl-5 text-gray-600 space-y-1">
-                                <li>基于图数据库neo4j设计实现网络图谱数据分析与管理模块</li>
-                                <li>设计自定义交互式命令行模块，实现网络特征图表绘制功能</li>
-                                <li>提出基于Louvain社团划分的复杂网络压缩算法，优化动态拓扑可视化效果</li>
-                                <li>实现基于孤立森林模型的异常检测，使用网格搜索优化模型参数</li>
-                                <li>模拟网络攻击并评估网络鲁棒性，预测网络雪崩效应</li>
-                            </ul>
-                        </div>
-                        <div class="flex items-center">
-                            <span class="inline-block bg-blue-50 text-primary text-sm px-2 py-1 rounded mr-3">Django</span>
-                            <span class="inline-block bg-blue-50 text-primary text-sm px-2 py-1 rounded mr-3">D3.js</span>
-                            <span class="inline-block bg-blue-50 text-primary text-sm px-2 py-1 rounded mr-3">Neo4j</span>
-                            <a href="https://github.com/StuBoo3i/NetworkVisualization" target="_blank" class="text-primary hover:text-blue-700 ml-auto flex items-center text-sm">
-                                <i class="fa fa-github mr-1"></i> 查看源码
-                            </a>
-                        </div>
+            <h2 class="text-2xl font-bold mb-5 pb-2 border-b border-gray-200">项目经历</h2>
+            <div class="space-y-4">
+                <article class="bg-white rounded-lg shadow-sm p-5">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <h3 class="text-lg font-semibold text-dark">长上下文证据推理后训练</h3>
+                        <span class="bg-blue-50 text-blue-800 text-xs font-medium px-2 py-1 rounded">实验准备</span>
                     </div>
-                </div>
-
-                <!-- 项目2 -->
-                <div class="bg-white rounded-lg shadow-sm overflow-hidden">
-                    <div class="p-6">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between mb-3">
-                            <h3 class="text-xl font-semibold text-dark">C++程序安全性评估系统</h3>
-                            <div class="flex items-center">
-                                <span class="text-gray-500 mr-3">2023.06 - 2023.08</span>
-                                <span class="bg-green-50 text-green-700 text-xs px-2 py-1 rounded">组长</span>
-                            </div>
-                        </div>
-                        <p class="text-primary text-sm mb-2">软件安全 · 程序分析</p>
-                        <p class="text-gray-600 mb-4">基于软件白盒测试的程序安全性评估系统，通过静态审计生成安全风险报告。</p>
-                        <div class="mb-4">
-                            <h4 class="font-medium text-gray-800 mb-2">主要工作：</h4>
-                            <ul class="list-disc pl-5 text-gray-600 space-y-1">
-                                <li>设计系统功能架构，完成任务分配与进度管理，制定编码规范</li>
-                                <li>设计数据库结构与分类功能模块，完成接口整合</li>
-                                <li>实现变量追踪、函数调用树构建、关键数据加解密等核心功能</li>
-                                <li>集成源码编译、Fuzz测试、动态审计等接口功能</li>
-                            </ul>
-                        </div>
-                        <div class="flex items-center">
-                            <span class="inline-block bg-blue-50 text-primary text-sm px-2 py-1 rounded mr-3">C++</span>
-                            <span class="inline-block bg-blue-50 text-primary text-sm px-2 py-1 rounded mr-3">Qt</span>
-                            <span class="inline-block bg-blue-50 text-primary text-sm px-2 py-1 rounded mr-3">MongoDB</span>
-                            <span class="text-gray-500 text-sm">源码链接待核实</span>
-                        </div>
-                    </div>
-                </div>
-
-                <article class="bg-white rounded-lg shadow-sm p-6">
-                    <h3 class="text-xl font-semibold text-dark mb-2">TeXloom</h3>
-                    <p class="text-gray-600 mb-3">LaTeX 写作工具，支持可视化编辑和 PDF 预览。</p>
-                    <div class="flex flex-wrap gap-4 text-sm text-primary">
-                        <a class="hover:underline" href="https://stuboo3i.github.io/TeXloom/">产品介绍</a>
-                        <a class="hover:underline" href="https://github.com/StuBoo3i/TeXloom/releases">版本下载</a>
+                    <p class="text-gray-600">围绕长文档问答，设计答案监督与证据监督的对照，分别评估回答和引用证据。</p>
+                    <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-primary mt-2">
+                        <a class="hover:underline" href="https://github.com/real-absolute-AI/LongRLVR">LongRLVR 参考实现</a>
                     </div>
                 </article>
-
-                <article class="bg-white rounded-lg shadow-sm p-6">
-                    <h3 class="text-xl font-semibold text-dark mb-2">KDD Cup 2026 Data Agents</h3>
-                    <p class="text-gray-600 mb-3">以 DataAgent-Bench Starter Kit 为基础，面向异构数据分析。</p>
-                    <div class="flex flex-wrap gap-4 text-sm text-primary">
-                        <a class="hover:underline" href="https://github.com/StuBoo3i/Agent-KDDCup2026">项目仓库</a>
-                        <a class="hover:underline" href="https://dataagent.top/">赛事官网</a>
+                <article class="bg-white rounded-lg shadow-sm p-5">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <h3 class="text-lg font-semibold text-dark">投机解码与推理性能</h3>
+                        <span class="bg-blue-50 text-blue-800 text-xs font-medium px-2 py-1 rounded">实验准备</span>
+                    </div>
+                    <p class="text-gray-600">围绕 EMC² 挑战赛准备投机解码基线。在 MiniServe 中另做缓存对照，关注延迟、吞吐和显存。</p>
+                    <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-primary mt-2">
+                        <a class="hover:underline" href="https://emc2-competition.github.io/emc2-championship/">EMC² 赛题</a>
+                    </div>
+                </article>
+                <article class="bg-white rounded-lg shadow-sm p-5">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <h3 class="text-lg font-semibold text-dark">TeXloom</h3>
+                    </div>
+                    <p class="text-gray-600">LaTeX 写作工具，支持可视化编辑、源码与 PDF 同步预览和本地编译。</p>
+                    <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-primary mt-2">
+                        <a class="hover:underline" href="https://stuboo3i.github.io/TeXloom/">产品介绍</a>
+                        <a class="hover:underline" href="https://github.com/StuBoo3i/TeXloom/releases">版本下载</a>
                     </div>
                 </article>
             </div>
@@ -205,10 +160,31 @@
     </section>
 
     <!-- 比赛经历 -->
-    <section id="competitions" class="py-16 bg-white section-fade">
+    <section id="competitions" class="py-10 md:py-12 bg-white section-fade">
         <div class="container mx-auto px-4 max-w-4xl">
-            <h2 class="text-2xl font-bold mb-8 pb-2 border-b border-gray-200">比赛经历</h2>
-            <div class="space-y-8">
+            <h2 class="text-2xl font-bold mb-5 pb-2 border-b border-gray-200">比赛经历</h2>
+            <div class="space-y-4">
+                <article class="bg-gray-50 rounded-lg shadow-sm p-5">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <h3 class="text-lg font-semibold text-dark">KDD Cup 2026 Data Agents</h3>
+                        <span class="bg-green-50 text-green-800 text-xs font-medium px-2 py-1 rounded">榜单第 13 名</span>
+                    </div>
+                    <p class="text-gray-600">团队参与异构数据分析赛题，完成数据结构化、SQL / Python 工具调用及结果校验。赛事共有 703 支有效报名队伍。</p>
+                    <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-primary mt-2">
+                        <a class="hover:underline" href="https://dataagent.top/leaderboard">官方榜单</a>
+                        <a class="hover:underline" href="https://github.com/StuBoo3i/Agent-KDDCup2026">项目仓库</a>
+                    </div>
+                </article>
+                <article class="bg-gray-50 rounded-lg shadow-sm p-5">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <h3 class="text-lg font-semibold text-dark">WSDM Cup 2027 Agentic Search</h3>
+                        <span class="bg-blue-50 text-blue-800 text-xs font-medium px-2 py-1 rounded">方案准备</span>
+                    </div>
+                    <p class="text-gray-600">围绕历史交互轨迹的检索和重排序准备方案，考虑结合 BM25、稠密检索与当前任务状态。</p>
+                    <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-primary mt-2">
+                        <a class="hover:underline" href="https://wsdm2027-cup.github.io/agenticsearch/">赛题</a>
+                    </div>
+                </article>
                 <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
                     <div class="flex flex-col md:flex-row md:items-center justify-between mb-2">
                         <h3 class="text-xl font-semibold text-dark">天池大赛 2025全球AI攻防挑战赛 图片全要素交互认证检测赛</h3>
@@ -274,38 +250,70 @@
     </section>
 
     <!-- Github项目 -->
-    <section id="github" class="py-16 bg-white section-fade">
+    <section id="github" class="py-10 md:py-12 bg-white section-fade">
         <div class="container mx-auto px-4 max-w-4xl">
-            <h2 class="text-2xl font-bold mb-8 pb-2 border-b border-gray-200">Github</h2>
-            <div class="grid md:grid-cols-2 gap-6">
-                <div class="bg-white p-5 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-                    <div class="flex justify-between items-start mb-3">
-                        <h3 class="text-lg font-semibold">NetworkVisualization</h3>
-                    </div>
-                    <p class="text-gray-600 text-sm mb-3">复杂网络风险传播可视化模拟系统</p>
-                    <div class="flex flex-wrap gap-2 mb-3">
-                        <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Python</span>
-                        <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Django</span>
-                        <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">D3.js</span>
-                    </div>
-                    <a href="https://github.com/StuBoo3i/NetworkVisualization" target="_blank" class="text-primary hover:text-blue-700 text-sm flex items-center">
-                        <i class="fa fa-github mr-1"></i> 查看项目
-                    </a>
-                </div>
-
-                <div class="bg-white p-5 rounded-lg shadow-sm hover:shadow-md transition-shadow">
-                    <div class="flex justify-between items-start mb-3">
-                        <h3 class="text-lg font-semibold">cpp-security-evaluator</h3>
-                    </div>
-                    <p class="text-gray-600 text-sm mb-3">C++程序安全性评估系统</p>
-                    <div class="flex flex-wrap gap-2 mb-3">
-                        <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">C++</span>
-                        <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Qt</span>
-                        <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">MongoDB</span>
-                    </div>
-                    <span class="text-gray-500 text-sm">源码链接待核实</span>
-                </div>
-
+            <h2 class="text-2xl font-bold mb-5 pb-2 border-b border-gray-200">GitHub 与历年项目</h2>
+            <div class="space-y-4">
+                <article class="bg-white rounded-lg shadow-sm p-5" id="network-visualization">
+                    <h3 class="text-lg font-semibold text-dark">复杂网络风险传播可视化模拟系统</h3>
+                    <p class="text-gray-600 mt-2">毕业设计项目，设计实现复杂网络多种风险传播模型的实时分析和动态过程模拟可视化系统。</p>
+                    <a href="https://github.com/StuBoo3i/NetworkVisualization" class="text-sm text-primary hover:underline">GitHub</a>
+                    <details class="mt-3 border-t border-gray-200">
+                        <summary class="text-primary text-sm pt-3 cursor-pointer">展开技术详情</summary>
+                        <div class="pt-4">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between mb-3">
+                                <span class="text-gray-500">2023.12 - 2024.06</span>
+                            </div>
+                            <p class="text-primary text-sm mb-2">复杂网络 · 数据可视化</p>
+                            <div class="mb-4">
+                                <h4 class="font-medium text-gray-800 mb-2">主要工作：</h4>
+                                <ul class="list-disc pl-5 text-gray-600 space-y-1">
+                                    <li>基于图数据库neo4j设计实现网络图谱数据分析与管理模块</li>
+                                    <li>设计自定义交互式命令行模块，实现网络特征图表绘制功能</li>
+                                    <li>提出基于Louvain社团划分的复杂网络压缩算法，优化动态拓扑可视化效果</li>
+                                    <li>实现基于孤立森林模型的异常检测，使用网格搜索优化模型参数</li>
+                                    <li>模拟网络攻击并评估网络鲁棒性，预测网络雪崩效应</li>
+                                </ul>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-y-2">
+                                <span class="inline-block bg-blue-50 text-primary text-sm px-2 py-1 rounded mr-3">Django</span>
+                                <span class="inline-block bg-blue-50 text-primary text-sm px-2 py-1 rounded mr-3">D3.js</span>
+                                <span class="inline-block bg-blue-50 text-primary text-sm px-2 py-1 rounded mr-3">Neo4j</span>
+                            </div>
+                        </div>
+                    </details>
+                </article>
+                <article class="bg-white rounded-lg shadow-sm p-5" id="cpp-security-evaluator">
+                    <h3 class="text-lg font-semibold text-dark">C++程序安全性评估系统</h3>
+                    <p class="text-gray-600 mt-2">基于软件白盒测试的程序安全性评估系统，通过静态审计生成安全风险报告。</p>
+                    <details class="mt-3 border-t border-gray-200">
+                        <summary class="text-primary text-sm pt-3 cursor-pointer">展开技术详情</summary>
+                        <div class="pt-4">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between mb-3">
+                                <div class="flex flex-wrap items-center gap-y-2">
+                                    <span class="text-gray-500 mr-3">2023.06 - 2023.08</span>
+                                    <span class="bg-green-50 text-green-700 text-xs px-2 py-1 rounded">组长</span>
+                                </div>
+                            </div>
+                            <p class="text-primary text-sm mb-2">软件安全 · 程序分析</p>
+                            <div class="mb-4">
+                                <h4 class="font-medium text-gray-800 mb-2">主要工作：</h4>
+                                <ul class="list-disc pl-5 text-gray-600 space-y-1">
+                                    <li>设计系统功能架构，完成任务分配与进度管理，制定编码规范</li>
+                                    <li>设计数据库结构与分类功能模块，完成接口整合</li>
+                                    <li>实现变量追踪、函数调用树构建、关键数据加解密等核心功能</li>
+                                    <li>集成源码编译、Fuzz测试、动态审计等接口功能</li>
+                                </ul>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-y-2">
+                                <span class="inline-block bg-blue-50 text-primary text-sm px-2 py-1 rounded mr-3">C++</span>
+                                <span class="inline-block bg-blue-50 text-primary text-sm px-2 py-1 rounded mr-3">Qt</span>
+                                <span class="inline-block bg-blue-50 text-primary text-sm px-2 py-1 rounded mr-3">MongoDB</span>
+                                <span class="text-gray-500 text-sm">源码链接待核实</span>
+                            </div>
+                        </div>
+                    </details>
+                </article>
                 <div class="bg-white p-5 rounded-lg shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex justify-between items-start mb-3">
                         <h3 class="text-lg font-semibold">gnn-attack-detection</h3>
