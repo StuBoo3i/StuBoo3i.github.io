@@ -3,91 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="I’m interested in how language models use evidence, how data agents check their work, and where inference systems spend time and memory.">
-  <meta name="theme-color" content="#f8f8f4">
+  <meta name="description" content="Research notes on evidence use in language models, data agent evaluation, and inference systems.">
+  <meta name="theme-color" content="#f6f7fb">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Research interests · Research &amp; Engineering">
-  <meta property="og:description" content="I’m interested in how language models use evidence, how data agents check their work, and where inference systems spend time and memory.">
+  <meta property="og:title" content="Model Notes">
+  <meta property="og:description" content="Research notes on evidence use in language models, data agent evaluation, and inference systems.">
   <meta property="og:url" content="https://stuboo3i.github.io/index-en.html">
-  <title>Research interests · Research &amp; Engineering</title>
+  <title>Model Notes</title>
   <link rel="canonical" href="https://stuboo3i.github.io/index-en.html">
   <link rel="alternate" hreflang="zh-CN" href="https://stuboo3i.github.io/">
   <link rel="alternate" hreflang="en" href="https://stuboo3i.github.io/index-en.html">
   <link rel="alternate" hreflang="x-default" href="https://stuboo3i.github.io/">
   <link rel="stylesheet" href="style.css">
+  <script src="evidence.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="wrap masthead-inner">
-      <a class="brand" href="#top">Research &amp; Engineering</a>
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Model Notes</a>
       <nav aria-label="Main navigation">
-        <a href="#research">Research interests</a>
-        <a href="#projects">Projects &amp; notes</a>
+        <a href="#evidence">Notes</a>
+        <a href="#research">Research</a>
+        <a href="#projects">Projects</a>
       </nav>
-      <a class="language" href="index.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+      <a class="language" href="index.html" lang="zh-CN" hreflang="zh-CN">中文</a>
     </div>
   </header>
   <main id="main" class="wrap" tabindex="-1">
     <section class="intro" id="about" aria-labelledby="intro-title">
-      <div>
-        <h1 id="intro-title">How did it get<br>that answer?</h1>
-        <p>I’m interested in how language models use evidence, how data agents check their work, and where inference systems spend time and memory.</p>
+      <h1 id="intro-title">How models reason.<br>How we check.</h1>
+      <p>I’m interested in how models use evidence, how data agents make their work auditable, and where inference systems spend time and memory.</p>
+      <div class="intro-links">
+        <a class="primary" href="#evidence">Read a note <span aria-hidden="true">↓</span></a>
+        <a class="secondary" href="#projects">Browse projects <span aria-hidden="true">↓</span></a>
       </div>
-      <ul class="question-index" aria-label="Research questions">
-        <li><a href="#evidence">Which evidence did the model use?<span aria-hidden="true">↘</span></a></li>
-        <li><a href="#data-agents">Can the analysis be checked?<span aria-hidden="true">↘</span></a></li>
-        <li><a href="#inference">Where does inference slow down?<span aria-hidden="true">↘</span></a></li>
-      </ul>
     </section>
+    <article class="featured" id="evidence" aria-labelledby="note-title">
+      <div class="note-copy">
+        <p class="section-label">Start here</p>
+        <h2 id="note-title">Change the evidence. Does the answer follow?</h2>
+        <p>A citation can support an answer that the model guessed or recalled. To distinguish those cases, hold the question and distractor fixed, change the evidence that determines the answer, and check whether the answer follows.</p>
+      </div>
+      <section class="demo" aria-labelledby="demo-title" data-match="Matches evidence" data-mismatch="Conflicts with evidence">
+        <h3 id="demo-title">Try changing the evidence</h3>
+        <p class="demo-question">Question: According to the new manual, what is the maximum batch size?</p>
+        <fieldset class="switcher" hidden>
+          <legend class="sr-only">Change the limit in the new manual</legend>
+          <label><input type="radio" name="evidence" value="original" data-amount="24 records" checked> <span>Original evidence</span></label>
+          <label><input type="radio" name="evidence" value="modified" data-amount="36 records"> <span>Changed evidence</span></label>
+        </fieldset>
+        <div class="materials">
+          <div><strong>New manual</strong><p>Maximum batch size: <mark data-field="source">24 records</mark>.</p></div>
+          <div><strong>Old manual</strong><p>Maximum batch size: 12 records.</p></div>
+        </div>
+        <div class="results" aria-live="polite">
+          <h4>Two answering strategies</h4>
+          <dl>
+            <div><dt>Follow the new manual</dt><dd><b data-field="tracking">24 records</b><span class="verdict">Matches evidence</span></dd></div>
+            <div><dt>Always answer 24 records</dt><dd><span class="verdict" data-field="fixed">Matches evidence</span></dd></div>
+          </dl>
+        </div>
+        <small>This demo uses fixed rules and fictional documents.</small>
+      </section>
+      <div class="note-method">
+        <h3>Turning the example into an evaluation</h3>
+        <ol><li>Create paired inputs whose documents differ only in the value needed to answer the question.</li><li>Report answer accuracy, citation support, and the fraction of pairs where both answers are correct and follow the change in evidence.</li><li>Remove the decisive passage in a separate test and check whether the model expresses uncertainty.</li></ol>
+        <p class="further">Further reading <a class="text-link" href="https://github.com/real-absolute-AI/LongRLVR">LongRLVR · evidence rewards <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </article>
     <section class="section" id="research" aria-labelledby="research-title">
-      <h2 id="research-title">Research interests</h2>
-      <div class="topics">
-        <article class="topic" id="evidence" aria-labelledby="evidence-title">
-          <p class="topic-label">Long context and post-training</p>
-          <div>
-            <h3 id="evidence-title">Does a correct citation show that the model used the evidence?</h3>
-            <p>I want to measure answer correctness, citation support, and reliance on evidence separately. One experiment keeps the question fixed and changes a date or value in the supporting passage, then checks whether the answer changes accordingly.</p>
-            <a class="reference" href="https://github.com/WuWei-AI-Lab/LongRLVR">LongRLVR <span aria-hidden="true">↗</span></a>
-          </div>
+      <h2 id="research-title">Research questions</h2>
+      <div class="research-list">
+        <article class="research-row" id="data-agents">
+          <p class="section-label">Data agents</p>
+          <div><h3>Where did the analysis go wrong?</h3><p>Log tool inputs, query outputs, and row counts before and after a join. Small examples with duplicate keys or missing fields help test whether traces point to the specific error.</p><a class="text-link" href="https://dataspace-bench.github.io/">DataAgent-Bench <span aria-hidden="true">↗</span></a></div>
         </article>
-        <article class="topic" id="data-agents" aria-labelledby="data-agents-title">
-          <p class="topic-label">Data agents</p>
-          <div>
-            <h3 id="data-agents-title">What makes an analysis auditable?</h3>
-            <p>I’m interested in where the data came from, which keys defined a join, how duplicates were handled, and what each tool actually returned. Keeping those intermediate outputs makes it easier to spot a plausible number calculated under the wrong definition.</p>
-            <a class="reference" href="https://dataspace-bench.github.io/">DataAgent-Bench <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        <article class="topic" id="inference" aria-labelledby="inference-title">
-          <p class="topic-label">Inference systems</p>
-          <div>
-            <h3 id="inference-title">Do longer accepted drafts always make decoding faster?</h3>
-            <p>I want to compare how much time and memory draft generation, target verification, and KV caching take as context length and load change. Acceptance length, time to first token, and time per output token tell different parts of the story.</p>
-            <a class="reference" href="https://arxiv.org/abs/2211.17192">Speculative decoding paper <span aria-hidden="true">↗</span></a>
-          </div>
+        <article class="research-row" id="inference">
+          <p class="section-label">Inference systems</p>
+          <div><h3>Does higher draft acceptance mean lower latency?</h3><p>Time drafting, verification, and caching separately. Hold the hardware and output length fixed, then compare acceptance length, time to first token, and latency per output token as input length and load vary.</p><a class="text-link" href="https://arxiv.org/abs/2211.17192">Original speculative decoding paper <span aria-hidden="true">↗</span></a></div>
         </article>
       </div>
     </section>
     <section class="section" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">Projects &amp; notes</h2>
-      <div class="work">
-        <article>
-          <h3>TeXloom</h3>
-          <p>A LaTeX writing tool with visual editing, preview, and PDF compilation.</p>
-          <a class="reference" href="https://stuboo3i.github.io/TeXloom/">Product overview <span aria-hidden="true">↗</span></a>
-        </article>
-        <article>
-          <h3>KDD Cup Data Agents</h3>
-          <p>Experiments in structuring heterogeneous inputs, then running and checking analyses with SQL or Python.</p>
-          <a class="reference" href="https://dataagent.top/">Challenge and benchmark <span aria-hidden="true">↗</span></a>
-        </article>
-        <article>
-          <h3>AgentNote</h3>
-          <p>Technical notes on language models, agents, and engineering practice.</p>
-          <a class="reference" href="https://stuboo3i.github.io/AgentNote/">Read the notes <span aria-hidden="true">↗</span></a>
-        </article>
-      </div>
+      <ul class="projects">
+        <li><strong>TeXloom</strong><p>LaTeX writing, preview, and PDF compilation.</p><a class="text-link" href="https://stuboo3i.github.io/TeXloom/">Product overview <span aria-hidden="true">↗</span></a></li>
+        <li><strong>Data Agents</strong><p>Competition work on heterogeneous data analysis.</p><a class="text-link" href="https://dataagent.top/">Challenge <span aria-hidden="true">↗</span></a></li>
+        <li><strong>AgentNote</strong><p>Working notes on language models and agents.</p><a class="text-link" href="https://stuboo3i.github.io/AgentNote/">Read the notes <span aria-hidden="true">↗</span></a></li>
+      </ul>
     </section>
   </main>
   <footer class="wrap footer"><a href="#top">Back to top <span aria-hidden="true">↑</span></a></footer>

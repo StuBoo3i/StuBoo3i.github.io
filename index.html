@@ -3,91 +3,95 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="我关心语言模型如何利用证据、数据智能体如何核对自己的工作，以及推理系统的时间和显存花在了哪里。">
-  <meta name="theme-color" content="#f8f8f4">
+  <meta name="description" content="围绕语言模型的证据使用、智能体评测与推理系统，写下值得细看的问题和可复查的例子。">
+  <meta name="theme-color" content="#f6f7fb">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="研究兴趣 · 研究与工程">
-  <meta property="og:description" content="我关心语言模型如何利用证据、数据智能体如何核对自己的工作，以及推理系统的时间和显存花在了哪里。">
+  <meta property="og:title" content="模型札记">
+  <meta property="og:description" content="围绕语言模型的证据使用、智能体评测与推理系统，写下值得细看的问题和可复查的例子。">
   <meta property="og:url" content="https://stuboo3i.github.io/">
-  <title>研究兴趣 · 研究与工程</title>
+  <title>模型札记</title>
   <link rel="canonical" href="https://stuboo3i.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://stuboo3i.github.io/">
   <link rel="alternate" hreflang="en" href="https://stuboo3i.github.io/index-en.html">
   <link rel="alternate" hreflang="x-default" href="https://stuboo3i.github.io/">
   <link rel="stylesheet" href="style.css">
+  <script src="evidence.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
   <header class="masthead">
     <div class="wrap masthead-inner">
-      <a class="brand" href="#top">研究与工程</a>
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>模型札记</a>
       <nav aria-label="主导航">
-        <a href="#research">科研兴趣</a>
-        <a href="#projects">项目与笔记</a>
+        <a href="#evidence">札记</a>
+        <a href="#research">研究方向</a>
+        <a href="#projects">项目</a>
       </nav>
-      <a class="language" href="index-en.html" hreflang="en" lang="en">English</a>
+      <a class="language" href="index-en.html" lang="en" hreflang="en">English</a>
     </div>
   </header>
   <main id="main" class="wrap" tabindex="-1">
     <section class="intro" id="about" aria-labelledby="intro-title">
-      <div>
-        <h1 id="intro-title">答案是怎么<br>得出来的？</h1>
-        <p>我关心语言模型如何利用证据、数据智能体如何核对自己的工作，以及推理系统的时间和显存花在了哪里。</p>
+      <h1 id="intro-title">模型怎样推理，<br>我们又怎样验证？</h1>
+      <p>我关注语言模型如何依据材料回答、数据智能体如何复查分析，以及推理系统在哪一步花掉了时间和显存。</p>
+      <div class="intro-links">
+        <a class="primary" href="#evidence">读一篇札记 <span aria-hidden="true">↓</span></a>
+        <a class="secondary" href="#projects">浏览项目 <span aria-hidden="true">↓</span></a>
       </div>
-      <ul class="question-index" aria-label="研究问题">
-        <li><a href="#evidence">模型依据了哪段证据？<span aria-hidden="true">↘</span></a></li>
-        <li><a href="#data-agents">数据分析过程能复查吗？<span aria-hidden="true">↘</span></a></li>
-        <li><a href="#inference">推理的瓶颈在哪里？<span aria-hidden="true">↘</span></a></li>
-      </ul>
     </section>
+    <article class="featured" id="evidence" aria-labelledby="note-title">
+      <div class="note-copy">
+        <p class="section-label">从这里开始</p>
+        <h2 id="note-title">改动一条证据，答案会跟着变吗？</h2>
+        <p>一条引用可以和答案一致，模型却可能只是在复述记忆中的数字。要让这两种情况分开，可以固定问题和干扰段落，只改动决定答案的证据，再检查答案是否随之变化。</p>
+      </div>
+      <section class="demo" aria-labelledby="demo-title" data-match="匹配证据" data-mismatch="与证据不符">
+        <h3 id="demo-title">换一条证据试试</h3>
+        <p class="demo-question">问题：按新版手册，每批最多处理多少条记录？</p>
+        <fieldset class="switcher" hidden>
+          <legend class="sr-only">切换新版手册中的上限</legend>
+          <label><input type="radio" name="evidence" value="original" data-amount="24 条" checked> <span>原始证据</span></label>
+          <label><input type="radio" name="evidence" value="modified" data-amount="36 条"> <span>替换证据</span></label>
+        </fieldset>
+        <div class="materials">
+          <div><strong>新版手册</strong><p>每批最多处理 <mark data-field="source">24 条</mark>。</p></div>
+          <div><strong>旧版手册</strong><p>每批最多处理 12 条。</p></div>
+        </div>
+        <div class="results" aria-live="polite">
+          <h4>两种答法</h4>
+          <dl>
+            <div><dt>依据新版手册</dt><dd><b data-field="tracking">24 条</b><span class="verdict">匹配证据</span></dd></div>
+            <div><dt>始终回答 24 条</dt><dd><span class="verdict" data-field="fixed">匹配证据</span></dd></div>
+          </dl>
+        </div>
+        <small>演示使用固定规则和虚构材料。</small>
+      </section>
+      <div class="note-method">
+        <h3>怎样把这个例子做成评测</h3>
+        <ol><li>成对构造样本，两段材料只在答案所需的值上有差别。</li><li>分别记录答案正确率、引文支持率，以及两次都答对且答案随证据改变的比例。</li><li>另做移除关键证据的测试，观察模型在材料不足时是否会表达不确定。</li></ol>
+        <p class="further">延伸阅读 <a class="text-link" href="https://github.com/real-absolute-AI/LongRLVR">LongRLVR · 证据奖励 <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </article>
     <section class="section" id="research" aria-labelledby="research-title">
-      <h2 id="research-title">科研兴趣</h2>
-      <div class="topics">
-        <article class="topic" id="evidence" aria-labelledby="evidence-title">
-          <p class="topic-label">长上下文与后训练</p>
-          <div>
-            <h3 id="evidence-title">引用正确，说明模型用了证据吗？</h3>
-            <p>我想把答案正确性、引文是否支持答案、模型是否依赖引文分开衡量。一个对照是保留原问题，只替换支持答案的时间或数值，观察模型会不会跟着修正答案。</p>
-            <a class="reference" href="https://github.com/WuWei-AI-Lab/LongRLVR">LongRLVR <span aria-hidden="true">↗</span></a>
-          </div>
+      <h2 id="research-title">还想研究的问题</h2>
+      <div class="research-list">
+        <article class="research-row" id="data-agents">
+          <p class="section-label">数据智能体</p>
+          <div><h3>怎样找出分析在哪一步走偏？</h3><p>保留工具输入、查询结果和连接前后行数。用重复键和缺失字段设计小样例，看日志能否指向具体失误。</p><a class="text-link" href="https://dataspace-bench.github.io/">DataAgent-Bench <span aria-hidden="true">↗</span></a></div>
         </article>
-        <article class="topic" id="data-agents" aria-labelledby="data-agents-title">
-          <p class="topic-label">数据智能体</p>
-          <div>
-            <h3 id="data-agents-title">怎样让分析过程可以复查？</h3>
-            <p>比起只看最终数字，我更关心数据从哪里来、连接和去重按什么口径、工具实际返回了什么。把这些中间结果留下来，有助于定位答案写对了但统计口径用错的情况。</p>
-            <a class="reference" href="https://dataspace-bench.github.io/">DataAgent-Bench <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        <article class="topic" id="inference" aria-labelledby="inference-title">
-          <p class="topic-label">推理系统</p>
-          <div>
-            <h3 id="inference-title">接受更多草稿 token，就一定更快吗？</h3>
-            <p>我想比较不同输入长度和负载下，草稿生成、目标模型验证与 KV Cache 各花多少时间和显存。接受长度、首 token 延迟和每输出 token 耗时需要一起看。</p>
-            <a class="reference" href="https://arxiv.org/abs/2211.17192">投机解码论文 <span aria-hidden="true">↗</span></a>
-          </div>
+        <article class="research-row" id="inference">
+          <p class="section-label">推理系统</p>
+          <div><h3>草稿接受率高，延迟就低吗？</h3><p>把草稿生成、验证和缓存分开计时。固定硬件和输出长度，按输入长度与负载观察接受长度、首 token 延迟和每 token 耗时。</p><a class="text-link" href="https://arxiv.org/abs/2211.17192">投机解码原论文 <span aria-hidden="true">↗</span></a></div>
         </article>
       </div>
     </section>
     <section class="section" id="projects" aria-labelledby="projects-title">
       <h2 id="projects-title">项目与笔记</h2>
-      <div class="work">
-        <article>
-          <h3>TeXloom</h3>
-          <p>LaTeX 写作工具，支持可视化编辑、预览和 PDF 编译。</p>
-          <a class="reference" href="https://stuboo3i.github.io/TeXloom/">产品介绍 <span aria-hidden="true">↗</span></a>
-        </article>
-        <article>
-          <h3>KDD Cup Data Agents</h3>
-          <p>围绕异构数据分析，尝试把文档转成结构化输入，再用 SQL 或 Python 执行和校验。</p>
-          <a class="reference" href="https://dataagent.top/">赛题与基准 <span aria-hidden="true">↗</span></a>
-        </article>
-        <article>
-          <h3>AgentNote</h3>
-          <p>记录大模型、智能体和工程实践的技术笔记。</p>
-          <a class="reference" href="https://stuboo3i.github.io/AgentNote/">阅读笔记 <span aria-hidden="true">↗</span></a>
-        </article>
-      </div>
+      <ul class="projects">
+        <li><strong>TeXloom</strong><p>LaTeX 写作、预览与 PDF 编译。</p><a class="text-link" href="https://stuboo3i.github.io/TeXloom/">查看产品 <span aria-hidden="true">↗</span></a></li>
+        <li><strong>Data Agents</strong><p>面向异构数据分析的竞赛实践。</p><a class="text-link" href="https://dataagent.top/">查看赛题 <span aria-hidden="true">↗</span></a></li>
+        <li><strong>AgentNote</strong><p>大模型与智能体的学习笔记。</p><a class="text-link" href="https://stuboo3i.github.io/AgentNote/">阅读笔记 <span aria-hidden="true">↗</span></a></li>
+      </ul>
     </section>
   </main>
   <footer class="wrap footer"><a href="#top">回到顶部 <span aria-hidden="true">↑</span></a></footer>
