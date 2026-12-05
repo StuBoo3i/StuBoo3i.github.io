@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="从异构数据分析、长文档证据评测到推理性能对照，记录问题如何定义、系统如何实现、结果如何检验。">
-  <meta name="theme-color" content="#f6f7fa">
+  <meta name="description" content="我关心语言模型如何利用证据、数据智能体如何核对自己的工作，以及推理系统的时间和显存花在了哪里。">
+  <meta name="theme-color" content="#f8f8f4">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="模型与系统">
-  <meta property="og:description" content="从异构数据分析、长文档证据评测到推理性能对照，记录问题如何定义、系统如何实现、结果如何检验。">
+  <meta property="og:title" content="研究兴趣 · 研究与工程">
+  <meta property="og:description" content="我关心语言模型如何利用证据、数据智能体如何核对自己的工作，以及推理系统的时间和显存花在了哪里。">
   <meta property="og:url" content="https://stuboo3i.github.io/">
-  <title>模型与系统</title>
+  <title>研究兴趣 · 研究与工程</title>
   <link rel="canonical" href="https://stuboo3i.github.io/">
   <link rel="alternate" hreflang="zh-CN" href="https://stuboo3i.github.io/">
   <link rel="alternate" hreflang="en" href="https://stuboo3i.github.io/index-en.html">
@@ -18,119 +18,78 @@
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
-  <header class="site-header">
-    <div class="wrap nav-wrap">
-      <a class="brand" href="#top"><span class="mark" aria-hidden="true"></span>模型与系统</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#top">研究与工程</a>
       <nav aria-label="主导航">
-        <a href="#projects">项目</a>
-        <a href="#research">研究专题</a>
-        <a href="#skills">技术栈</a>
+        <a href="#research">科研兴趣</a>
+        <a href="#projects">项目与笔记</a>
       </nav>
       <a class="language" href="index-en.html" hreflang="en" lang="en">English</a>
     </div>
   </header>
-  <main id="main" tabindex="-1">
-    <div class="wrap">
-      <section class="hero" aria-labelledby="hero-title" id="about">
-        <div class="hero-copy">
-          <h1 id="hero-title">大模型研究<br>与系统工程</h1>
-          <p>从异构数据分析、长文档证据评测到推理性能对照，记录问题如何定义、系统如何实现、结果如何检验。</p>
-        </div>
-        <ul class="case-index" aria-label="项目索引">
-          <li><a href="#data-agents"><span><strong>异构数据分析智能体</strong><small>异构输入 · SQL / Python</small></span><span aria-hidden="true">↘</span></a></li>
-          <li><a href="#evidence"><span><strong>长上下文证据推理</strong><small>证据监督 · GRPO</small></span><span aria-hidden="true">↘</span></a></li>
-          <li><a href="#inference"><span><strong>投机解码与推理性能</strong><small>MTP · KV Cache</small></span><span aria-hidden="true">↘</span></a></li>
-        </ul>
-      </section>
-      <section class="section" id="projects" aria-labelledby="projects-title">
-        <h2 id="projects-title">项目案例</h2>
-        <div class="case-list">
-          <article class="case" id="data-agents" aria-labelledby="data-agents-title">
-            <header class="case-head">
-              <div class="case-context"><span class="case-status built">工程案例</span><span>KDD Cup 2026 Data Agents</span></div>
-              <h3 id="data-agents-title">异构数据分析智能体</h3>
-            </header>
-            <div class="case-content">
-              <dl class="case-details">
-                <div><dt>问题</dt><dd>把散落在表格、数据库和文档里的信息转成可计算的输入，用工具执行和结果检查完成一次可追踪的数据分析。</dd></div>
-                <div><dt>实现方法</dt><dd>统一结构化输入，保留字段来源。通过 SQL 做筛选、连接与聚合，用 Python 处理需要解析或自定义统计的步骤。每轮记录执行结果，遇到空结果、键不匹配或输出格式异常时回到相应步骤检查。</dd></div>
-                <div><dt>评测方案</dt><dd>在公开开发样例上分别观察最终答案及中间结果。用执行日志定位错误来自输入解析、连接口径、工具调用还是答案整理。示例检查包括连接前后行数、去重键和分母定义。</dd></div>
-              </dl>
-              <div class="example">
-                <figure class="trace">
-                  <figcaption>数据智能体 · 示例执行轨迹</figcaption>
-                  <div class="trace-body">
-                    <div class="trace-sources">
-                      <span>订单表</span><span>退款记录</span>
-                    </div>
-                    <span class="connector fork" aria-hidden="true"></span>
-                    <div class="trace-step">按订单 ID 对齐</div>
-                    <span class="connector" aria-hidden="true"></span>
-                    <div class="trace-step">SQL 聚合</div>
-                    <span class="connector" aria-hidden="true"></span>
-                    <div class="trace-step trace-check">核对重复项与统计口径</div>
-                  </div>
-                  <p class="trace-note">示例任务：计算指定时间段内的订单退款率</p>
-                </figure>
-                <ul class="tags"><li>SQL</li><li>Python</li><li>Agent Harness</li></ul>
-              </div>
-            </div>
-            <div class="references"><a class="reference" href="https://dataagent.top/">官方赛题 <span aria-hidden="true">↗</span></a><a class="reference" href="https://dataspace-bench.github.io/">DataAgent-Bench <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="case" id="evidence" aria-labelledby="evidence-title">
-            <header class="case-head">
-              <div class="case-context"><span class="case-status">实验设计</span><span>LLM 后训练</span></div>
-              <h3 id="evidence-title">长上下文证据推理</h3>
-            </header>
-            <div class="case-content">
-              <dl class="case-details">
-                <div><dt>问题</dt><dd>长文档问答中的答案和证据可以分别出错。这个实验设计检验证据监督和可验证的证据奖励能否同时改善两者。</dd></div>
-                <div><dt>实现方法</dt><dd>以 Qwen2.5 为基座，用 LoRA 对比仅答案监督和答案加证据监督。GRPO 对照从同一个证据监督检查点出发，一组按答案评分，另一组同时按答案与证据评分，两组保持采样与更新预算一致。</dd></div>
-                <div><dt>评测方案</dt><dd>按源文档隔离训练集和独立评测集，同时记录答案准确率与证据 F₂。用同实体、异时间或异数值的干扰段落检验证据选择，并比较删除关键证据与随机删除等长段落的影响。</dd></div>
-              </dl>
-              <div class="case-panel">
-                <h4>对照设计</h4>
-                <ol><li>按文档分组划分数据</li><li>比较两种监督微调目标</li><li>同预算对照两种 GRPO 奖励</li><li>独立评测与证据删除</li></ol>
-                <ul class="tags"><li>Qwen2.5</li><li>LoRA</li><li>GRPO</li><li>verl</li></ul>
-              </div>
-            </div>
-            <div class="references"><a class="reference" href="https://github.com/WuWei-AI-Lab/LongRLVR">LongRLVR 参考实现 <span aria-hidden="true">↗</span></a></div>
-          </article>
-          <article class="case" id="inference" aria-labelledby="inference-title">
-            <header class="case-head">
-              <div class="case-context"><span class="case-status">实验设计</span><span>AAAI 2027 EMC² / MiniServe</span></div>
-              <h3 id="inference-title">投机解码与推理性能</h3>
-            </header>
-            <div class="case-content">
-              <dl class="case-details">
-                <div><dt>问题</dt><dd>验证更长的草稿接受长度在什么条件下能带来端到端加速，并用独立的缓存对照定位解码阶段的开销。</dd></div>
-                <div><dt>实现方法</dt><dd>按赛事配置对照 target-only 与原生 MTP，检查贪心解码逐 token 一致性与首个拒绝位置。MiniServe 采用独立的小模型和固定负载，对照全量重算与增量 KV Cache。</dd></div>
-                <div><dt>评测方案</dt><dd>在相同硬件、精度、输入输出长度和批大小下复测。赛事对照记录接受长度、每输出 token 耗时和显存，MiniServe 额外记录首 token 延迟和吞吐，并用 profiler 定位瓶颈。</dd></div>
-              </dl>
-              <div class="case-panel">
-                <h4>两组独立对照</h4>
-                <ol><li>赛事 · Target-only / MTP</li><li>指标 · 接受长度 / TPOT</li><li>MiniServe · 重算 / KV Cache</li><li>指标 · TTFT / 吞吐 / 显存</li></ol>
-                <ul class="tags"><li>vLLM</li><li>MTP</li><li>KV Cache</li><li>CUDA / Triton</li></ul>
-              </div>
-            </div>
-            <div class="references"><a class="reference" href="https://emc2-competition.github.io/emc2-championship/">EMC² 赛题 <span aria-hidden="true">↗</span></a><a class="reference" href="https://arxiv.org/abs/2211.17192">投机解码论文 <span aria-hidden="true">↗</span></a></div>
-          </article>
-        </div>
-      </section>
-      <section class="section" id="research" aria-labelledby="research-title">
-        <h2 id="research-title">研究专题</h2>
-        <div class="topics">
-          <article class="topic"><h3>智能体轨迹检索</h3><p>比较 BM25 与稠密检索，再用当前交互状态和可用动作对候选轨迹重排序。固定 Agent，评估检索策略变化对后续动作选择的影响。</p><a class="reference" href="https://wsdm2027-cup.github.io/agenticsearch/">WSDM Cup 赛题 <span aria-hidden="true">↗</span></a></article>
-          <article class="topic"><h3>视觉证据与图像检测</h3><p>将图像分块并构建 Patch 相似性图，用 CNN 特征和 GNN 建模局部关系。多模态方向单独评估问答正确性和证据定位质量。</p></article>
-          <article class="topic"><h3>图嵌入维度</h3><p>通过构造图样例和数值实验，研究图结构与嵌入维度需求的关系，并观察不同结构下的嵌入表现。</p></article>
-        </div>
-      </section>
-      <section class="section stack" id="skills" aria-labelledby="skills-title">
-        <h2 id="skills-title">技术栈</h2>
-        <dl><div><dt>数据和执行</dt><dd>Python · SQL · C++</dd></div><div><dt>训练</dt><dd>PyTorch · Transformers · LoRA · verl</dd></div><div><dt>推理与测量</dt><dd>vLLM · CUDA · Triton · GPU Profiling</dd></div></dl>
-      </section>
-    </div>
+  <main id="main" class="wrap" tabindex="-1">
+    <section class="intro" id="about" aria-labelledby="intro-title">
+      <div>
+        <h1 id="intro-title">答案是怎么<br>得出来的？</h1>
+        <p>我关心语言模型如何利用证据、数据智能体如何核对自己的工作，以及推理系统的时间和显存花在了哪里。</p>
+      </div>
+      <ul class="question-index" aria-label="研究问题">
+        <li><a href="#evidence">模型依据了哪段证据？<span aria-hidden="true">↘</span></a></li>
+        <li><a href="#data-agents">数据分析过程能复查吗？<span aria-hidden="true">↘</span></a></li>
+        <li><a href="#inference">推理的瓶颈在哪里？<span aria-hidden="true">↘</span></a></li>
+      </ul>
+    </section>
+    <section class="section" id="research" aria-labelledby="research-title">
+      <h2 id="research-title">科研兴趣</h2>
+      <div class="topics">
+        <article class="topic" id="evidence" aria-labelledby="evidence-title">
+          <p class="topic-label">长上下文与后训练</p>
+          <div>
+            <h3 id="evidence-title">引用正确，说明模型用了证据吗？</h3>
+            <p>我想把答案正确性、引文是否支持答案、模型是否依赖引文分开衡量。一个对照是保留原问题，只替换支持答案的时间或数值，观察模型会不会跟着修正答案。</p>
+            <a class="reference" href="https://github.com/WuWei-AI-Lab/LongRLVR">LongRLVR <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="topic" id="data-agents" aria-labelledby="data-agents-title">
+          <p class="topic-label">数据智能体</p>
+          <div>
+            <h3 id="data-agents-title">怎样让分析过程可以复查？</h3>
+            <p>比起只看最终数字，我更关心数据从哪里来、连接和去重按什么口径、工具实际返回了什么。把这些中间结果留下来，有助于定位答案写对了但统计口径用错的情况。</p>
+            <a class="reference" href="https://dataspace-bench.github.io/">DataAgent-Bench <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="topic" id="inference" aria-labelledby="inference-title">
+          <p class="topic-label">推理系统</p>
+          <div>
+            <h3 id="inference-title">接受更多草稿 token，就一定更快吗？</h3>
+            <p>我想比较不同输入长度和负载下，草稿生成、目标模型验证与 KV Cache 各花多少时间和显存。接受长度、首 token 延迟和每输出 token 耗时需要一起看。</p>
+            <a class="reference" href="https://arxiv.org/abs/2211.17192">投机解码论文 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">项目与笔记</h2>
+      <div class="work">
+        <article>
+          <h3>TeXloom</h3>
+          <p>LaTeX 写作工具，支持可视化编辑、预览和 PDF 编译。</p>
+          <a class="reference" href="https://stuboo3i.github.io/TeXloom/">产品介绍 <span aria-hidden="true">↗</span></a>
+        </article>
+        <article>
+          <h3>KDD Cup Data Agents</h3>
+          <p>围绕异构数据分析，尝试把文档转成结构化输入，再用 SQL 或 Python 执行和校验。</p>
+          <a class="reference" href="https://dataagent.top/">赛题与基准 <span aria-hidden="true">↗</span></a>
+        </article>
+        <article>
+          <h3>AgentNote</h3>
+          <p>记录大模型、智能体和工程实践的技术笔记。</p>
+          <a class="reference" href="https://stuboo3i.github.io/AgentNote/">阅读笔记 <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
   </main>
-  <footer class="wrap site-footer"><a href="#top">回到顶部 <span aria-hidden="true">↑</span></a></footer>
+  <footer class="wrap footer"><a href="#top">回到顶部 <span aria-hidden="true">↑</span></a></footer>
 </body>
 </html>
