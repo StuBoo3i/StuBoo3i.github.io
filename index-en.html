@@ -42,12 +42,13 @@
         <div class="container mx-auto px-4 py-4 flex justify-between items-center">
             <h1 class="text-xl font-bold text-primary">StuBoo3i</h1>
             <nav class="hidden md:block">
-                <ul class="flex space-x-8">
+                <ul class="flex flex-wrap justify-end gap-x-4 gap-y-1 lg:gap-x-8">
                     <li><a href="index.html" class="hover:text-primary transition-colors">中文</a></li>
                     <li><a href="#about" class="hover:text-primary transition-colors">About</a></li>
                     <li><a href="#research" class="hover:text-primary transition-colors">Research</a></li>
                     <li><a href="#projects" class="hover:text-primary transition-colors">Projects</a></li>
                     <li><a href="#competitions" class="hover:text-primary transition-colors">Competitions</a></li>
+                    <li><a href="#knowledge" class="hover:text-primary transition-colors">Resources</a></li>
                     <li><a href="#github" class="hover:text-primary transition-colors">Github</a></li>
                 </ul>
             </nav>
@@ -63,17 +64,19 @@
                 <a href="#research" class="py-2 hover:text-primary transition-colors">Research</a>
                 <a href="#projects" class="py-2 hover:text-primary transition-colors">Projects</a>
                 <a href="#competitions" class="py-2 hover:text-primary transition-colors">Competitions</a>
+                <a href="#knowledge" class="py-2 hover:text-primary transition-colors">Resources</a>
                 <a href="#github" class="py-2 hover:text-primary transition-colors">Github</a>
             </div>
         </div>
     </header>
 
     <!-- Hero Section -->
-    <section class="bg-white py-20 border-b border-gray-100">
+    <section class="bg-white py-12 md:py-14 border-b border-gray-100">
         <div class="container mx-auto px-4 text-center">
-            <img src="74348042.jpg" alt="Profile Picture" class="rounded-full w-36 h-36 mx-auto mb-6 border-2 border-gray-200 object-cover">
-            <h2 class="text-3xl md:text-4xl font-bold mb-3">StuBoo3i</h2>
-            <p class="text-gray-600 text-lg mb-2">AI Security and Graph Neural Networks Research</p>
+            <img src="74348042.jpg" alt="Profile Picture" class="rounded-full w-28 h-28 mx-auto mb-4 border-2 border-gray-200 object-cover">
+            <h2 class="text-2xl md:text-3xl font-bold mb-3">StuBoo3i</h2>
+            <p class="text-gray-700 leading-relaxed">Information Security · Program Analysis · Complex Networks · Graph Learning</p>
+            <p class="text-gray-700 leading-relaxed mt-1">AI Security · Computer Vision · Large Language Models · Agents</p>
         </div>
     </section>
 
@@ -127,6 +130,7 @@
                             <h3 class="text-xl font-semibold text-dark">Complex Network Risk Propagation Visualization System</h3>
                             <span class="text-gray-500">2023.12 - 2024.06</span>
                         </div>
+                        <p class="text-primary text-sm mb-2">Complex Networks · Data Visualization</p>
                         <p class="text-gray-600 mb-4">Graduation project, designed and implemented a real-time analysis and dynamic process simulation visualization system for multiple risk propagation models in complex networks.</p>
                         <div class="mb-4">
                             <h4 class="font-medium text-gray-800 mb-2">Main Work:</h4>
@@ -142,7 +146,7 @@
                             <span class="inline-block bg-blue-50 text-primary text-sm px-2 py-1 rounded mr-3">Django</span>
                             <span class="inline-block bg-blue-50 text-primary text-sm px-2 py-1 rounded mr-3">D3.js</span>
                             <span class="inline-block bg-blue-50 text-primary text-sm px-2 py-1 rounded mr-3">Neo4j</span>
-                            <a href="https://github.com/StuBoo3i/network-visualization" target="_blank" class="text-primary hover:text-blue-700 ml-auto flex items-center text-sm">
+                            <a href="https://github.com/StuBoo3i/NetworkVisualization" target="_blank" class="text-primary hover:text-blue-700 ml-auto flex items-center text-sm">
                                 <i class="fa fa-github mr-1"></i> View Source Code
                             </a>
                         </div>
@@ -159,6 +163,7 @@
                                 <span class="bg-green-50 text-green-700 text-xs px-2 py-1 rounded">Team Leader</span>
                             </div>
                         </div>
+                        <p class="text-primary text-sm mb-2">Software Security · Program Analysis</p>
                         <p class="text-gray-600 mb-4">A program security evaluation system based on software white-box testing, generating security risk reports through static auditing.</p>
                         <div class="mb-4">
                             <h4 class="font-medium text-gray-800 mb-2">Main Work:</h4>
@@ -173,12 +178,28 @@
                             <span class="inline-block bg-blue-50 text-primary text-sm px-2 py-1 rounded mr-3">C++</span>
                             <span class="inline-block bg-blue-50 text-primary text-sm px-2 py-1 rounded mr-3">Qt</span>
                             <span class="inline-block bg-blue-50 text-primary text-sm px-2 py-1 rounded mr-3">MongoDB</span>
-                            <a href="https://github.com/StuBoo3i/cpp-security-evaluator" target="_blank" class="text-primary hover:text-blue-700 ml-auto flex items-center text-sm">
-                                <i class="fa fa-github mr-1"></i> View Source Code
-                            </a>
+                            <span class="text-gray-500 text-sm">Source link to be confirmed</span>
                         </div>
                     </div>
                 </div>
+
+                <article class="bg-white rounded-lg shadow-sm p-6">
+                    <h3 class="text-xl font-semibold text-dark mb-2">TeXloom</h3>
+                    <p class="text-gray-600 mb-3">LaTeX writing, visual editing, and PDF preview.</p>
+                    <div class="flex flex-wrap gap-4 text-sm text-primary">
+                        <a class="hover:underline" href="https://stuboo3i.github.io/TeXloom/">Product overview</a>
+                        <a class="hover:underline" href="https://github.com/StuBoo3i/TeXloom/releases">Releases</a>
+                    </div>
+                </article>
+
+                <article class="bg-white rounded-lg shadow-sm p-6">
+                    <h3 class="text-xl font-semibold text-dark mb-2">KDD Cup 2026 Data Agents</h3>
+                    <p class="text-gray-600 mb-3">A DataAgent-Bench starter-kit repository for heterogeneous data analysis.</p>
+                    <div class="flex flex-wrap gap-4 text-sm text-primary">
+                        <a class="hover:underline" href="https://github.com/StuBoo3i/Agent-KDDCup2026">Repository</a>
+                        <a class="hover:underline" href="https://dataagent.top/">Challenge</a>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
@@ -207,6 +228,23 @@
         </div>
     </section>
 
+    <!-- Knowledge Section -->
+    <section id="knowledge" class="py-16 bg-gray-50 section-fade">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <h2 class="text-2xl font-bold mb-8 pb-2 border-b border-gray-200">Knowledge resources</h2>
+            <article class="bg-white rounded-lg shadow-sm p-6">
+                <h3 class="text-xl font-semibold text-dark mb-2">Complex Networks Knowledge Platform</h3>
+                <p class="text-gray-600 mb-3">Interactive material on complex networks, propagation dynamics, and topology analysis.</p>
+                <a class="text-primary text-sm hover:underline" href="https://stuboo3i.github.io/ComplexNetwork/home.html">Visit the platform</a>
+            </article>
+            <article class="mt-6 bg-white rounded-lg shadow-sm p-6">
+                <h3 class="text-xl font-semibold text-dark mb-2">AgentNote</h3>
+                <p class="text-gray-600 mb-3">Notes on language models, agents, and engineering practice.</p>
+                <a class="text-primary text-sm hover:underline" href="https://stuboo3i.github.io/AgentNote/">Read the notes</a>
+            </article>
+        </div>
+    </section>
+
     <!-- Github Projects Section -->
     <section id="github" class="py-16 bg-gray-50 section-fade">
         <div class="container mx-auto px-4 max-w-4xl">
@@ -214,8 +252,7 @@
             <div class="grid md:grid-cols-2 gap-6">
                 <div class="bg-white p-5 rounded-lg shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex justify-between items-start mb-3">
-                        <h3 class="text-lg font-semibold">network-visualization</h3>
-                        <span class="text-gray-500 text-sm">0 stars</span>
+                        <h3 class="text-lg font-semibold">NetworkVisualization</h3>
                     </div>
                     <p class="text-gray-600 text-sm mb-3">Complex network risk propagation visualization simulation system</p>
                     <div class="flex flex-wrap gap-2 mb-3">
@@ -223,7 +260,7 @@
                         <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Django</span>
                         <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">D3.js</span>
                     </div>
-                    <a href="https://github.com/StuBoo3i/network-visualization" target="_blank" class="text-primary hover:text-blue-700 text-sm flex items-center">
+                    <a href="https://github.com/StuBoo3i/NetworkVisualization" target="_blank" class="text-primary hover:text-blue-700 text-sm flex items-center">
                         <i class="fa fa-github mr-1"></i> View Project
                     </a>
                 </div>
@@ -231,7 +268,6 @@
                 <div class="bg-white p-5 rounded-lg shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex justify-between items-start mb-3">
                         <h3 class="text-lg font-semibold">cpp-security-evaluator</h3>
-                        <span class="text-gray-500 text-sm">0 stars</span>
                     </div>
                     <p class="text-gray-600 text-sm mb-3">C++ program security evaluation system</p>
                     <div class="flex flex-wrap gap-2 mb-3">
@@ -239,15 +275,12 @@
                         <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">Qt</span>
                         <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">MongoDB</span>
                     </div>
-                    <a href="https://github.com/StuBoo3i/cpp-security-evaluator" target="_blank" class="text-primary hover:text-blue-700 text-sm flex items-center">
-                        <i class="fa fa-github mr-1"></i> View Project
-                    </a>
+                    <span class="text-gray-500 text-sm">Source link to be confirmed</span>
                 </div>
 
                 <div class="bg-white p-5 rounded-lg shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex justify-between items-start mb-3">
                         <h3 class="text-lg font-semibold">gnn-attack-detection</h3>
-                        <span class="text-gray-500 text-sm">0 stars</span>
                     </div>
                     <p class="text-gray-600 text-sm mb-3">Network attack detection model based on graph neural networks</p>
                     <div class="flex flex-wrap gap-2 mb-3">
@@ -255,9 +288,7 @@
                         <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">PyTorch</span>
                         <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">GNN</span>
                     </div>
-                    <a href="https://github.com/StuBoo3i/gnn-attack-detection" target="_blank" class="text-primary hover:text-blue-700 text-sm flex items-center">
-                        <i class="fa fa-github mr-1"></i> View Project
-                    </a>
+                    <span class="text-gray-500 text-sm">Source link to be confirmed</span>
                 </div>
             </div>
             <div class="mt-8 text-center">
